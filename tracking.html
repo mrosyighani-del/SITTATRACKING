@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking Delivery Order UT</title>
+  <link rel="stylesheet" href="css/tracking.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <img src="img/logo UT.png" alt="Logo UT" class="logo" />
+      <div class="header-text">
+        <h1>🚚 Tracking Delivery Order</h1>
+        <p>Sistem Informasi Tiras & Transaksi UT</p>
+      </div>
+    </header>
+
+    <!-- Form Tambah DO -->
+    <section class="form-tambah">
+      <h2>➕ Tambah Delivery Order</h2>
+      <form @submit.prevent="tambahDO">
+        <input v-model="form.nim" placeholder="NIM Mahasiswa" required />
+        <input v-model="form.nama" placeholder="Nama Mahasiswa" required />
+
+        <label>Ekspedisi:</label>
+        <select v-model="form.ekspedisi" required>
+          <option disabled value="">Pilih Ekspedisi</option>
+          <option v-for="e in pengirimanList" :value="e.kode">{{ e.nama }}</option>
+        </select>
+
+        <label>Paket Bahan Ajar:</label>
+        <select v-model="form.paket" required>
+          <option disabled value="">Pilih Paket</option>
+          <option v-for="p in paket" :value="p.kode">{{ p.kode }} - {{ p.nama }}</option>
+        </select>
+
+        <div v-if="form.paket">
+          <p><strong>Isi Paket:</strong></p>
+          <ul>
+            <li v-for="kode in getIsiPaket(form.paket)">{{ kode }}</li>
+          </ul>
+        </div>
+
+        <label>Tanggal Kirim:</label>
+        <input type="date" v-model="form.tanggalKirim" required />
+
+        <button type="submit">✅ Kirim DO</button>
+      </form>
+    </section>
+
+    <!-- Daftar DO -->
+    <section class="stok-table">
+      <h2>📦 Daftar Pengiriman DO</h2>
+      <div v-for="(doItem, kode) in tracking" :key="kode" class="do-box">
+        <h3>{{ kode }} — {{ doItem.nama }} ({{ doItem.nim }})</h3>
+        <p>Ekspedisi: {{ doItem.ekspedisi }}</p>
+        <p>Tanggal Kirim: {{ doItem.tanggalKirim }}</p>
+        <p>Paket: {{ doItem.paket }} — Rp{{ doItem.total.toLocaleString() }}</p>
+        <p>Status: <strong>{{ doItem.status }}</strong></p>
+        <ul>
+          <div class="tracking-progress">
+  <div v-for="log in doItem.perjalanan" class="tracking-step">
+    <div class="dot"></div>
+    <div class="step-text">
+      <strong>{{ log.keterangan }}</strong><br />
+      <small>{{ log.waktu }}</small>
+    </div>
+  </div>
+</div>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 Universitas Terbuka — Tugas Praktik Vue.js</p>
+    </footer>
+  </div>
+
+  <!-- Vue Logic -->
+  <script src="script/Tracking.js"></script>
+</body>
+</html>

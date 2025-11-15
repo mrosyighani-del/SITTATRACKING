@@ -1,0 +1,63 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background-color: #cbdaea;
+  color: #333;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+}
+
+.header {
+  background-color: #61a9f0;
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  filter: drop-shadow(0 0 5px white); /* efek glow biar makin jelas */
+}
+
+.main-menu {
+  margin-top: 60px;
+}
+
+.menu-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #0077cc;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #005fa3;
+}
+
+.footer {
+  margin-top: 60px;
+  font-size: 14px;
+  color: #666;
+}
